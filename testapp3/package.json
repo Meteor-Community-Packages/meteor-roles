@@ -11,8 +11,8 @@
     "lint:fix": "standard --fix ../"
   },
   "dependencies": {
-    "@babel/runtime": "^7.26.10",
-    "meteor-node-stubs": "^1.2.9"
+    "@babel/runtime": "^7.29.19",
+    "meteor-node-stubs": "^1.2.32"
   },
   "devDependencies": {
     "babel-plugin-istanbul": "^6.1.1",
