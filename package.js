@@ -2,13 +2,13 @@
 
 Package.describe({
   summary: 'Authorization package for Meteor',
-  version: '4.0.0',
+  version: '5.0.0',
   git: 'https://github.com/Meteor-Community-Packages/meteor-roles.git',
   name: 'alanning:roles'
 })
 
 Package.onUse(function (api) {
-  api.versionsFrom(['2.8.1', '3.0'])
+  api.versionsFrom('3.6')
 
   const both = ['client', 'server']
 
@@ -21,7 +21,7 @@ Package.onUse(function (api) {
     'ddp'
   ], both)
 
-  api.use('zodern:types@1.0.13')
+  api.types('definitions.d.ts')
 
   api.use(['blaze@2.9.0 || 3.0.0'], 'client', { weak: true })
 
@@ -44,7 +44,7 @@ Package.onTest(function (api) {
     'meteortesting:mocha@2.1.0 || 3.2.0'
   ])
 
-  api.versionsFrom(['2.8.1', '3.0'])
+  api.versionsFrom('3.6')
 
   const both = ['client', 'server']
 

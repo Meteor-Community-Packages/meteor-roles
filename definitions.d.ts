@@ -4,6 +4,7 @@
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 // Minimum TypeScript Version: 4.1
 
+import { Meteor } from 'meteor/meteor'
 import { Mongo } from 'meteor/mongo'
 
 /**
@@ -11,7 +12,7 @@ import { Mongo } from 'meteor/mongo'
  *
  * @module Roles
  */
-declare namespace Roles {
+export namespace Roles {
   /**
    * Constant used to reference the special 'global' group that
    * can be used to apply blanket permissions across all groups.
@@ -42,7 +43,7 @@ declare namespace Roles {
    *
    * @for Roles
    */
-  var subscription: Subscription
+  var subscription: Meteor.SubscriptionHandle
 
   /**
    * Add users to roles.
@@ -431,8 +432,10 @@ declare namespace Roles {
 } // module
 
 // Exported collections
-declare type RolesCollection = Mongo.Collection<Roles.Role>
-declare type RoleAssignmentsCollection = Mongo.Collection<Roles.RoleAssignment>
+export type RolesCollection = Mongo.Collection<Roles.Role>
+export type RoleAssignmentsCollection = Mongo.Collection<Roles.RoleAssignment>
+export const RolesCollection: RolesCollection
+export const RoleAssignmentCollection: RoleAssignmentsCollection
 
 // Additions to the Meteor object
 declare module 'meteor/meteor' {
