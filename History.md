@@ -1,5 +1,9 @@
 # Changelog
 
+## v5.0.0
+
+- **Breaking** This release requires Meteor 3.6 or later. Run `meteor types` in your app to use the bundled TypeScript declarations. The package no longer depends on `zodern:types`.
+
 ## v4.0.0
 
 * BREAKING: Synchronous functions are now available only on client side

@@ -1,4 +1,3 @@
-# the test suite runs the tests (headless, server+client) for multiple Meteor releases
 name: Test suite
 on:
   push:
@@ -20,7 +19,7 @@ jobs:
           node-version: 20
 
       - name: cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-20-${{ hashFiles('**/package-lock.json') }}
@@ -29,46 +28,14 @@ jobs:
 
       - run: cd testapp3 && npm ci && npm run setup && npm run lint
 
-  test2:
-    name: Meteor package tests 2.16
-    needs: [lint]
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        meteorRelease:
-          - '2.16'
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Install Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 14
-
-      - name: Setup meteor ${{ matrix.meteorRelease }}
-        uses: meteorengineer/setup-meteor@v1
-        with:
-          meteor-release: ${{ matrix.meteorRelease }}
-
-      - name: cache dependencies
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-14-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-14-
-
-      - run: cd testapp2 && npm ci && npm run setup && npm run test
-
   test3:
-    name: Meteor package tests 3.0.2
+    name: Meteor package tests 3.6
     needs: [lint]
     runs-on: ubuntu-latest
     strategy:
       matrix:
         meteorRelease:
-          - '3.0.2'
+          - '3.6'
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -79,12 +46,12 @@ jobs:
           node-version: 20
 
       - name: Setup meteor ${{ matrix.meteorRelease }}
-        uses: meteorengineer/setup-meteor@v1
+        uses: meteorengineer/setup-meteor@v2
         with:
           meteor-release: ${{ matrix.meteorRelease }}
 
       - name: cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-20-${{ hashFiles('**/package-lock.json') }}

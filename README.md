@@ -1,4 +1,4 @@
-meteor-roles v4
+meteor-roles v5
 ===============
 [![Project Status: Moved – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/moved.svg)]([https://www.repostatus.org/#active](https://github.com/meteor/meteor/tree/devel/packages/roles))
 ![GitHub](https://img.shields.io/github/license/Meteor-Community-Packages/meteor-roles)
@@ -16,6 +16,8 @@ Authorization package for Meteor - compatible with built-in accounts package.
 >
 > Only critical fixes will be backported to this repository and publish for `alanning:roles` for v4
 
+Version 5 of `alanning:roles` requires Meteor 3.6 or later. For TypeScript, [configure native declarations](https://docs.meteor.com/cli/using-core-types) and run `meteor types` in your app after installing or updating the package.
+
 There are also older versions of this package:
 * [v1](https://github.com/Meteor-Community-Packages/meteor-roles/tree/v1)
 * [v2](https://github.com/Meteor-Community-Packages/meteor-roles/tree/v2)
@@ -25,7 +27,7 @@ There are also older versions of this package:
 
 <a id="roles-toc" name="roles-toc"></a>
 ## Table of Contents
-- [meteor-roles v3](#meteor-roles-v3)
+- [meteor-roles v5](#meteor-roles-v5)
   - [Table of Contents](#table-of-contents)
   - [Contributors](#contributors)
   - [Authorization](#authorization)
